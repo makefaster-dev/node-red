@@ -5,6 +5,7 @@ const copy = require("./copy");
 const minify = require("./minify");
 const sass = require("./sass");
 const attachCopyright = require("./attach-copyright");
+const precompress = require("./precompress");
 
 async function build({ dev = false } = {}) {
     const start = Date.now();
@@ -20,6 +21,7 @@ async function build({ dev = false } = {}) {
     } else {
         await minify();
         await attachCopyright();
+        await precompress();
     }
     const ms = Date.now() - start;
     console.log(`build: done in ${ms} ms${dev ? " (dev)" : ""}`);
